@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Свадьба Ильи и Виктории</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background: #0f0f0f;
+    color: #fff;
+    scroll-behavior: smooth;
+}
+
+section {
+    padding: 80px 20px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 1s ease;
+}
+
+section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 1px;
+}
+
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)),
+    url('https://images.unsplash.com/photo-1502635385003-ee1e6a1a742d');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero h1 {
+    font-size: 60px;
+}
+
+.date {
+    font-size: 22px;
+    margin-top: 15px;
+    letter-spacing: 3px;
+}
+
+.countdown {
+    font-size: 24px;
+    margin-top: 30px;
+}
+
+.button {
+    margin-top: 20px;
+    padding: 12px 28px;
+    background: #c8a97e;
+    border: none;
+    border-radius: 30px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: #b89367;
+}
+
+.card {
+    background: #1a1a1a;
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 700px;
+    margin: auto;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: none;
+}
+
+footer {
+    padding: 30px;
+    background: #111;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Музыка -->
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<section class="hero">
+    <h1>Илья & Виктория</h1>
+    <div class="date">25 апреля 2026</div>
+    <div class="countdown" id="countdown"></div>
+    <a href="#rsvp" class="button">Подтвердить присутствие</a>
+</section>
+
+<section>
+    <div class="card">
+        <h2>Место проведения</h2>
+        <p>Банкетный зал Mack</p>
+        <p>Краснодар, Сормовская улица, 2/7</p>
+        <a class="button" href="https://yandex.ru/maps/?text=Краснодар, Сормовская улица, 2/7" target="_blank">
+            Открыть на карте
+        </a>
+    </div>
+</section>
+
+<section>
+    <div class="card">
+        <h2>Тайминг</h2>
+        <p>16:00 — Сбор гостей</p>
+        <p>16:30 — Торжественная церемония</p>
+        <p>18:00 — Начало банкета</p>
+    </div>
+</section>
+
+<section>
+    <div class="card">
+        <h2>Дресс-код</h2>
+        <p>Информация о дресс-коде указана во вложении к приглашению.</p>
+    </div>
+</section>
+
+<section>
+    <div class="card">
+        <h2>Пожелания</h2>
+        <p>Просим оставить детей дома 🤍</p>
+        <p>Будем благодарны, если вместо цветов вы поддержите нашу семейную мечту 💌</p>
+    </div>
+</section>
+
+<section id="rsvp">
+    <div class="card">
+        <h2>Подтвердите присутствие</h2>
+
+        <!-- Замените YOUR_ID на ID из formspree.io -->
+        <form action="https://formspree.io/f/YOUR_ID" method="POST">
+            <input type="text" name="name" placeholder="Ваше имя и фамилия" required>
+            <select name="attendance" required>
+                <option value="">Вы планируете присутствовать?</option>
+                <option>Да, с удовольствием</option>
+                <option>К сожалению, не смогу</option>
+            </select>
+            <input type="text" name="guests" placeholder="В каком составе вы планируете присутствовать?">
+            <button class="button" type="submit">Отправить</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    С любовью, Илья и Виктория ✨
+</footer>
+
+<script>
+// Плавное появление блоков
+const sections = document.querySelectorAll("section");
+window.addEventListener("scroll", () => {
+    sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if (top < window.innerHeight - 100) {
+            sec.classList.add("visible");
+        }
+    });
+});
+
+// Таймер
+const weddingDate = new Date("April 25, 2026 16:00:00").getTime();
+const countdown = document.getElementById("countdown");
+
+setInterval(() => {
+    const now = new Date().getTime();
+    const distance = weddingDate - now;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+    countdown.innerHTML = `До свадьбы осталось: ${days} дней ${hours} часов ${minutes} минут`;
+}, 1000);
+</script>
+
+</body>
+</html>
